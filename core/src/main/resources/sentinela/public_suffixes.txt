@@ -1,0 +1,5 @@
+# Subconjunto da Public Suffix List com foco no Brasil e nos TLDs compostos mais comuns
+com.br net.br org.br edu.br gov.br jus.br leg.br mp.br blog.br app.br dev.br eco.br ind.br adv.br med.br art.br tv.br inf.br srv.br log.br emp.br tec.br b.br
+co.uk org.uk ac.uk gov.uk me.uk com.au net.au org.au gov.au edu.au co.jp or.jp ne.jp ac.jp go.jp co.nz org.nz govt.nz co.za org.za gov.za
+com.ar com.mx com.co com.pe com.uy com.py com.bo com.ec com.ve com.cl com.pt gob.ar gob.mx com.tr com.cn com.hk com.tw com.sg com.my com.ph com.vn com.ua com.pl com.ng com.eg com.sa com.pk
+co.in net.in org.in gov.in co.kr or.kr co.id co.il co.th co.ke ac.in go.id com.es org.pl net.pl edu.pl

@@ -1,0 +1,120 @@
+# pix | Fiz um Pix para um golpista | pix devolver devolucao recuperar dinheiro estorno contestar med mandei transferi enganado cai golpe perdi
+Aja rápido. Entre em contato com seu banco pelo aplicativo ou pelo número oficial e peça a contestação do Pix por golpe, chamada MED (Mecanismo Especial de Devolução).
+O pedido pode ser feito em até 80 dias depois do Pix, mas quanto antes, maior a chance. A devolução não é garantida: depende de ainda haver dinheiro na conta do golpista.
+Guarde o comprovante, as conversas e o número usado, e registre um boletim de ocorrência.
+# falso-parente | Golpe do falso parente ou número novo | filho mae pai parente familiar numero novo trocou celular quebrou pede dinheiro whatsapp foto
+O golpista usa a foto de alguém da família e diz que trocou de número. Depois pede um Pix ou o pagamento de um boleto.
+Ligue para o número antigo da pessoa ou faça uma pergunta que só ela saberia responder. Não pague antes de ouvir a voz dela ou falar por vídeo.
+Avise a família e denuncie o contato no WhatsApp.
+# falsa-central | Falsa central do banco | banco ligou ligacao ligaram dizendo central seguranca fraude gerente atendente transacao suspeita transferir conta segura
+Banco não liga pedindo senha, código, transferência ou Pix de teste, e não existe "conta segura" para guardar seu dinheiro.
+Desligue. Espere alguns minutos ou use outro telefone e ligue para o número que está no verso do seu cartão.
+O número que aparece na tela pode ser falsificado, então não confie nele.
+# motoboy | Motoboy que busca o cartão | motoboy buscar recolher cartao casa cortar chip portador
+Nenhum banco manda buscar cartão em casa, nem cortado. O chip continua funcionando.
+Não entregue. Se já entregou, bloqueie o cartão no aplicativo e fale com o banco agora.
+# senha | Passei minha senha ou código | senha codigo sms token informei passei digitei dados vazou vazaram site falso
+Troque a senha agora, de preferência em outro aparelho, e troque também em todo lugar onde você usa a mesma.
+Se era senha de banco ou dados do cartão, avise o banco e bloqueie o cartão pelo aplicativo.
+Ative a verificação em duas etapas e saia de todas as sessões abertas nas configurações da conta.
+# link | Cliquei em um link suspeito | cliquei clicar abri link site estranho pagina toquei
+Só abrir o link nem sempre causa dano. O risco maior é digitar dados ou instalar algo.
+Feche a página, não preencha nada e não instale nenhum arquivo. Se digitou senha, troque agora. Se digitou o cartão, avise o banco.
+Se baixou um arquivo, apague sem abrir e use a aba Apps do Sentinela.
+# acesso-remoto | Instalei app de acesso remoto | anydesk teamviewer rustdesk quicksupport acesso remoto controlar tela compartilhar mao fantasma instalei suporte
+Coloque o celular em modo avião agora, para cortar o acesso do golpista.
+Desinstale o aplicativo e confira em Configurações > Acessibilidade se algo desconhecido está ligado.
+Em outro aparelho, fale com o banco, bloqueie o acesso e troque as senhas.
+# app-perigoso | Aplicativo suspeito ou vírus | virus malware aplicativo app apk suspeito infectado lento propaganda desconhecido instalei desinstalar remover
+Abra a aba Apps do Sentinela para ver apps instalados fora da loja ou com acessibilidade ligada.
+Desligue a acessibilidade do app e depois desinstale. Se ele não deixar, reinicie o celular em modo seguro e tente de novo.
+Confira também se o Play Protect está ligado na Play Store. Se usou o banco depois de instalar o app, avise o banco.
+# celular-roubado | Celular roubado ou perdido | roubaram roubado furtado perdi perdido celular assalto bloquear imei apagar localizar
+Bloqueie o aparelho pelo Celular Seguro, serviço do governo federal com conta gov.br, e pelo Localizador do Google.
+Avise os bancos, peça à operadora o bloqueio da linha e do aparelho e troque as senhas do e-mail.
+Registre um boletim de ocorrência. Você encontra o IMEI na caixa ou na nota fiscal do aparelho.
+# whatsapp-clonado | WhatsApp clonado ou roubado | whatsapp clonado clonaram invadido hackeado roubaram conta perdi acesso duas etapas pin
+Instale o WhatsApp de novo e entre com seu número: o código por SMS desconecta quem invadiu.
+Se pedir um PIN que você não conhece, o golpista ativou a confirmação em duas etapas, e será preciso esperar para recuperar a conta.
+Avise seus contatos por outro meio para ninguém mandar dinheiro. Depois, ative a confirmação em duas etapas em Configurações > Conta.
+# encomenda | Encomenda taxada ou retida | encomenda pacote correios taxa taxada alfandega entrega retido rastreio frete
+Não pague por link recebido em mensagem. Abra você mesmo o site ou app dos Correios ou da loja e consulte o código de rastreio.
+Quem não está esperando encomenda pode apagar a mensagem.
+# premio | Prêmio, sorteio ou dinheiro inesperado | premio sorteio ganhei sorteado selecionado brinde gratis valores receber esquecido beneficio
+Quem não participou de sorteio não ganha prêmio, e prêmio verdadeiro não cobra taxa.
+Para dinheiro esquecido em bancos, o único site é valoresareceber.bcb.gov.br. A consulta é gratuita e o Banco Central não manda link.
+# emprego | Falsa vaga de emprego | emprego vaga trabalho tarefas curtir videos avaliar hoteis renda extra home office comissao telegram
+Emprego de verdade não cobra curso, uniforme ou taxa, nem paga para curtir vídeos.
+No golpe das tarefas, você recebe um valor pequeno no começo e depois precisa depositar para continuar. Pare de depositar: o dinheiro não volta.
+Procure a empresa pelo site oficial e confirme se a vaga existe.
+# investimento | Investimento com lucro garantido | investimento investir lucro garantido dobrar dinheiro cripto bitcoin robo piramide rendimento tigrinho aposta
+Lucro garantido e rápido não existe. Ganhar no começo faz parte do golpe, para você depositar mais.
+Consulte se a empresa é autorizada no site da CVM ou do Banco Central antes de depositar.
+Se já investiu, não pague nenhuma "taxa para sacar". Fale com o banco e registre um boletim de ocorrência.
+# emprestimo | Empréstimo que pede depósito | emprestimo credito aprovado negativado deposito adiantado fiador taxa liberar
+Cobrar qualquer valor antes de liberar um empréstimo é sinal de golpe.
+Não deposite e confira se a empresa é autorizada pelo Banco Central.
+# boleto | Boleto falso | boleto codigo barras falso adulterado pagar beneficiario segunda via conta
+Antes de pagar, confira na tela do banco o nome de quem recebe, o valor e o vencimento. Se o nome não for da empresa, não pague.
+Baixe a segunda via sempre no site ou app oficial da empresa.
+Se já pagou, fale com o banco imediatamente e guarde o comprovante.
+# qr | QR code falso | qr code qrcode cartaz restaurante mesa estacionamento adesivo
+Golpistas colam um adesivo por cima do QR verdadeiro. Leia pelo Sentinela e confira o endereço ou o nome de quem recebe o Pix antes de continuar.
+Se o nome não for do estabelecimento, peça outra forma de pagamento.
+# multa | Multa, CNH ou IPVA por mensagem | multa cnh detran ipva carro veiculo suspensa desconto
+O Detran não cobra por link em mensagem. Consulte multas no app Carteira Digital de Trânsito ou no site do Detran do seu estado, com final gov.br.
+# cpf | CPF irregular ou nome sujo | cpf irregular receita federal serasa nome sujo negativado pendencia regularizar cancelado divida
+Consulte a situação do CPF só no site da Receita Federal, que termina em gov.br. A consulta é gratuita.
+Para dívidas, use o aplicativo oficial da Serasa ou fale direto com a empresa. Desconto enorme com pressa é isca.
+# meus-dados | Usaram meu nome ou meus dados | meus dados vazaram cpf nome conta aberta emprestimo registrato fraude identidade documento selfie
+Consulte o Registrato, serviço gratuito do Banco Central, para ver contas, empréstimos e chaves Pix no seu nome.
+Se achar algo que não é seu, conteste no banco responsável e registre um boletim de ocorrência.
+# chantagem | Chantagem com fotos ou vídeos | chantagem fotos intimas nudes videos ameaca vazar extorsao sextorsao bitcoin
+Você não tem culpa. Não pague: quem paga costuma receber novas cobranças.
+Guarde as conversas e o perfil, bloqueie o contato e procure a polícia. A SaferNet Brasil orienta vítimas pela internet.
+Se envolver menor de idade, ligue para o Disque 100. Se a angústia estiver grande, o CVV atende de graça no 188, a qualquer hora.
+# sequestro | Falso sequestro ou acidente | sequestro sequestraram acidente refem hospital fianca preso resgate ligacao ligaram dizendo filho filha chorando voz
+Mantenha a calma e não diga nomes. Peça a outra pessoa para ligar para quem supostamente está em perigo.
+A voz pode ser imitada por inteligência artificial. Combine uma palavra secreta com a família para essas situações.
+Se houver risco real, ligue 190.
+# amor | Golpe do amor | namoro namorado namorada relacionamento internet conheci amor presente militar estrangeiro viagem dinheiro
+Desconfie de quem se apaixona rápido, evita chamada de vídeo e começa a pedir dinheiro para viagem, saúde ou presente preso na alfândega.
+Pare de mandar dinheiro e converse com alguém de confiança. Pesquise as fotos da pessoa na internet.
+# compras | Loja ou anúncio falso | loja falsa compra comprei nao chegou produto barato anuncio aluguel casa temporada leilao carro olx marketplace ingresso
+Preço muito abaixo do normal e pagamento só por Pix são sinais de alerta. Pesquise o nome da loja junto com a palavra "golpe".
+Em aluguel, nunca pague antes de visitar ou confirmar com o dono. Em marketplace, pague e converse só dentro da plataforma.
+Se já pagou, conteste com o banco ou a operadora do cartão e procure o Procon.
+# instagram | Conta de rede social invadida | instagram facebook rede social invadida hackeada roubada perdi conta email
+Use a opção "Esqueci a senha" no próprio aplicativo e troque também a senha do e-mail.
+Avise seus seguidores para não comprar nada nem mandar Pix. Depois de recuperar, ative a verificação em duas etapas.
+# boletim | Como denunciar e fazer boletim de ocorrência | denunciar denuncia boletim ocorrencia policia delegacia bo registrar
+O boletim de ocorrência pode ser feito na delegacia ou, em muitos estados, pela delegacia virtual, no site da Polícia Civil.
+Leve ou anexe conversas, comprovantes, números e links. Em perigo imediato, ligue 190.
+# chip | Celular sem sinal e golpe do chip | chip sem sinal linha operadora sim swap clonado parou funcionar
+Se o sinal sumiu de repente e não volta, alguém pode ter passado sua linha para outro chip.
+Ligue para a operadora de outro telefone, peça o bloqueio e avise os bancos.
+# proteger | Como me proteger melhor | proteger protecao seguranca dicas prevenir evitar cuidados idoso avo pais configurar
+Ative a confirmação em duas etapas no WhatsApp, no e-mail e no gov.br. Use senhas diferentes e bloqueio de tela.
+Diminua os limites do Pix no app do banco, principalmente à noite. Instale aplicativos só pela loja oficial e mantenha o celular atualizado.
+Diante de pressa, segredo ou ameaça, pare e fale com alguém de confiança antes de agir.
+# limpar | Celular lento ou sem espaço | limpar limpeza espaco armazenamento memoria cheio lento travando cache
+Na aba Apps, toque em Liberar espaço para abrir a limpeza do próprio Android.
+O Android não permite que um app apague o cache de outros. Desconfie de apps que prometem limpar e acelerar o celular.
+# sentinela | O que o Sentinela faz e o que não faz | sentinela funciona voce quem faz privacidade internet dados le mensagens seguro garante
+O Sentinela verifica links tocados, QR codes, notificações e aplicativos com perfil de risco. A análise roda toda no aparelho. A internet só é usada se você ligar a Proteção online, que baixa a lista de golpes, ou a Conversa com IA, que envia o que você escreve no Assistente e o resultado das checagens que ela pedir.
+O texto das mensagens não é guardado, só o tipo e o motivo do alerta.
+Ele erra e pode deixar passar golpes. Falta de alerta não é garantia de segurança.
+# adware | Anúncios que abrem sozinhos | anuncio anuncios propaganda propagandas popup pop-up tela sozinho nada adware
+Quando o anúncio aparecer, abra a lista de apps recentes: o ícone mostra qual app o abriu. Desinstale esse app.
+Se não descobrir, lembre o que instalou pouco antes de começar. Lanternas, limpadores, teclados e jogos desconhecidos são suspeitos comuns.
+Em Configurações, Apps, Acesso especial, veja quem pode aparecer sobre outros apps e desligue o que você não reconhece.
+Se o anúncio só aparece no navegador, bloqueie as notificações do site nas configurações do Chrome. Confira também o Play Protect na Play Store.
+# mineracao | Mineração escondida no celular | mineracao minerar minerando bitcoin cripto criptomoeda monero esquentando quente bateria acabando
+Mineração escondida costuma deixar o celular quente e gastar bateria mesmo parado. Mas bateria velha, sol e jogos causam o mesmo, então isso sozinho não prova nada.
+O Android não me deixa ver quanto processador cada app usa. Veja em Configurações, Bateria, qual app consome mais sem você usar.
+Se for um app desconhecido ou de fora da loja, desinstale. Desconfie também de app que promete renda minerando no celular.
+# espiao | Aplicativo espião ou celular vigiado | espiao espionagem pegasus spyware stalkerware vigiado vigiando espionando rastreando rastreado escuta grampeado monitorando marido ex
+Na aba Apps eu aponto apps com perfil suspeito, como os de fora da loja com acessibilidade ligada. Quem confirma a desinstalação é você.
+Espiões avançados, como o Pegasus, exploram falhas do sistema e se escondem de qualquer app comum. Eu não consigo detectar nem remover esse tipo.
+Mantenha o Android atualizado, troque o bloqueio de tela e, de outro aparelho, as senhas e a verificação em duas etapas. Se a suspeita for séria, procure ajuda especializada.
+Se quem vigia pode ser alguém próximo, pense na sua segurança antes de remover o app, porque a pessoa pode perceber. O Ligue 180 orienta mulheres em situação de violência.

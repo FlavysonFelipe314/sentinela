@@ -1,0 +1,28 @@
+{
+  "exemplos": {
+    "pt_sintetico": 1531,
+    "ingles_uci": 5574
+  },
+  "validacao_cruzada": {
+    "pt_modelos_de_frase_ineditos": {
+      "roc_auc": 0.8674,
+      "recall_aviso": 0.8723,
+      "falso_positivo_aviso": 0.1875
+    },
+    "ingles_uci": {
+      "roc_auc": 0.9933,
+      "recall_aviso": 0.8862,
+      "falso_positivo_aviso": 0.0012
+    }
+  },
+  "holdout_manual_pt": {
+    "n": 40,
+    "roc_auc": 0.645,
+    "recall_aviso": 0.4,
+    "falso_positivo_aviso": 0.15
+  },
+  "limiares": {
+    "aviso": 0.7158,
+    "bloqueio": 0.945
+  }
+}

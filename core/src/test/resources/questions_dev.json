@@ -1,0 +1,126 @@
+[
+{
+"q": "mandei um pix e era golpe, consigo meu dinheiro de volta?",
+"id": "pix"
+},
+{
+"q": "meu filho pediu dinheiro de um número diferente",
+"id": "falso-parente"
+},
+{
+"q": "ligaram do banco dizendo que tem transação suspeita",
+"id": "falsa-central"
+},
+{
+"q": "cliquei num link estranho e agora",
+"id": "link"
+},
+{
+"q": "roubaram meu celular na rua",
+"id": "celular-roubado"
+},
+{
+"q": "clonaram meu whatsapp",
+"id": "whatsapp-clonado"
+},
+{
+"q": "o moço pediu pra instalar anydesk",
+"id": "acesso-remoto"
+},
+{
+"q": "chegou mensagem dos correios cobrando taxa",
+"id": "encomenda"
+},
+{
+"q": "digitei minha senha num site falso",
+"id": "senha"
+},
+{
+"q": "como faço boletim de ocorrência",
+"id": "boletim"
+},
+{
+"q": "estão me ameaçando com fotos íntimas",
+"id": "chantagem"
+},
+{
+"q": "tem vírus no meu celular?",
+"id": "app-perigoso"
+},
+{
+"q": "me ofereceram vaga pra curtir vídeos",
+"id": "emprego"
+},
+{
+"q": "investimento que dobra o dinheiro é confiável?",
+"id": "investimento"
+},
+{
+"q": "o boleto que paguei era falso",
+"id": "boleto"
+},
+{
+"q": "abriram uma conta no meu nome",
+"id": "meus-dados"
+},
+{
+"q": "meu celular ficou sem sinal do nada",
+"id": "chip"
+},
+{
+"q": "conheci um namorado na internet e ele pediu dinheiro",
+"id": "amor"
+},
+{
+"q": "comprei numa loja e não chegou",
+"id": "compras"
+},
+{
+"q": "meu celular está sem espaço",
+"id": "limpar"
+},
+{
+"q": "você lê minhas mensagens?",
+"id": "sentinela"
+},
+{
+"q": "ligaram dizendo que sequestraram minha filha",
+"id": "sequestro"
+},
+{
+"q": "hackearam meu instagram",
+"id": "instagram"
+},
+{
+"q": "recebi multa do detran por mensagem",
+"id": "multa"
+},
+{
+"q": "querem buscar meu cartão em casa",
+"id": "motoboy"
+},
+{
+"q": "como proteger minha avó",
+"id": "proteger"
+},
+{
+"q": "ganhei um prêmio, é verdade?",
+"id": "premio"
+},
+{
+"q": "pediram depósito para liberar empréstimo",
+"id": "emprestimo"
+},
+{
+"q": "qual a capital da França?",
+"id": ""
+},
+{
+"q": "me passa uma receita de bolo",
+"id": ""
+},
+{
+"q": "quem ganhou o jogo ontem?",
+"id": ""
+}
+]

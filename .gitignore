@@ -1,0 +1,13 @@
+.gradle/
+build/
+.kotlin/
+local.properties
+ml/data/
+ml/models/
+__pycache__/
+*.apk
+!docs/**
+.idea/
+.env
+*.jks
+*.idsig

@@ -1,0 +1,13 @@
+[
+{"name":"checar_apps","description":"Procura neste celular apps suspeitos, escondidos, espiões ou perigosos e diz o motivo. Use quando a pessoa desconfiar do celular ou descrever sintomas."},
+{"name":"detalhes_do_app","description":"Mostra permissões, origem, data de instalação e análise de um app instalado.","args":{"nome":"Nome do app como a pessoa o conhece"}},
+{"name":"apps_recentes","description":"Lista os apps instalados ou atualizados nos últimos dias e de onde vieram.","args":{"dias":"Quantos dias para trás, de 1 a 90"}},
+{"name":"acessos_especiais","description":"Lista os apps que podem ler a tela, ler notificações ou administrar o aparelho. É por aí que espiões e golpes de acesso remoto controlam o celular."},
+{"name":"ver_envio_de_dados","description":"Mostra quais apps mais enviaram dados fora da tela em 7 dias."},
+{"name":"estado_do_aparelho","description":"Mostra bateria, temperatura, memória, espaço livre, tempo ligado, versão do Android e data da correção de segurança. Use para lentidão, calor, bateria ou desligamento."},
+{"name":"ver_alertas","description":"Mostra os golpes que o Sentinela encontrou neste celular nos últimos dias.","args":{"dias":"Quantos dias para trás, de 1 a 90"}},
+{"name":"ver_protecao","description":"Mostra quais proteções do Sentinela estão ligadas."},
+{"name":"analisar_mensagem","description":"Analisa se uma mensagem recebida é golpe.","args":{"texto":"A mensagem, exatamente como a pessoa colou"}},
+{"name":"analisar_link","description":"Analisa se um endereço da internet é perigoso.","args":{"link":"O endereço"}},
+{"name":"buscar_guia","description":"Busca orientações revisadas sobre golpes, Pix, banco, contas invadidas, celular roubado e privacidade.","args":{"assunto":"O problema da pessoa em poucas palavras"}}
+]

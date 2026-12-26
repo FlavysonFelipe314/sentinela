@@ -1,0 +1,8 @@
+dist
+ml
+docs
+testes
+app
+bench
+.gradle
+**/__pycache__

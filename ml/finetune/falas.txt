@@ -1,0 +1,66 @@
+# guia|primeira fala >> segunda fala. Escritas para treino; nenhuma repete as conversas de avaliacao do bench.
+pix|transferi 1200 pra um cara que vendia um videogame e ele me bloqueou >> o banco disse que nao tem o que fazer
+pix|paguei um aluguel de temporada e a casa nao existe >> foi semana passada, perdi tudo?
+pix|cai num golpe do pix faz uma hora >> to com muita raiva de mim
+falso-parente|minha filha mandou mensagem de outro numero pedindo 950 reais >> ela disse que o microfone quebrou e nao pode falar
+falso-parente|um sobrinho que nao fala comigo ha anos pediu dinheiro emprestado no zap >> a foto do perfil e dele mesmo
+falsa-central|ligaram dizendo que tem uma compra de 3 mil no meu cartao >> pediram pra eu digitar minha senha no teclado
+falsa-central|a moca do banco sabia meu nome e meu cpf, entao e verdade ne? >> ela falou pra nao desligar
+motoboy|o banco falou que vai mandar alguem buscar meu cartao >> pediram pra cortar o cartao no meio antes
+motoboy|entreguei o cartao pro motoboy hoje cedo >> ele levou a senha num envelope tambem
+senha|passei minha senha do banco num site >> uso a mesma senha no email
+senha|mandei o codigo que chegou por sms pra uma pessoa >> era do whatsapp acho
+link|cliquei num link que veio por sms >> nao digitei nada, so abriu uma pagina
+link|coloquei os dados do cartao num site que parece falso >> ja faz dois dias
+acesso-remoto|um tecnico pediu pra eu baixar o teamviewer pra resolver um problema no banco >> ja baixei mas nao abri ainda
+acesso-remoto|deixei uma pessoa mexer no meu celular pela internet >> agora o app do banco nao abre
+app-perigoso|instalei um apk que mandaram no grupo da familia >> ele pediu pra ligar acessibilidade
+app-perigoso|baixei um app de fora da loja pra ver jogo de graca >> como sei se ele fez alguma coisa?
+celular-roubado|levaram meu celular no onibus agora >> ele estava desbloqueado
+celular-roubado|perdi meu telefone na praia >> tenho o app do banco nele
+whatsapp-clonado|meus amigos estao recebendo pedido de dinheiro no meu nome >> eu ainda consigo entrar no meu whatsapp
+whatsapp-clonado|fui desconectado do whatsapp do nada >> me mandaram um codigo ontem e eu passei
+encomenda|chegou sms dizendo que minha encomenda foi taxada >> mas eu estou mesmo esperando um pacote
+encomenda|os correios pediram 27 reais pra liberar a entrega >> paguei no cartao
+premio|ganhei um carro num sorteio que nao lembro de ter entrado >> so preciso pagar o documento
+premio|uma loja disse que fui sorteada com uma air fryer >> pediram meu cpf e uma selfie
+emprego|vaga de digitador em casa, 4 mil por mes, so paga o material antes >> eles mandaram contrato assinado
+emprego|me chamaram pra avaliar hoteis no telegram e ja recebi 30 reais >> agora tem que colocar 150 pra subir de nivel
+investimento|um amigo ta ganhando 10 por cento ao dia numa plataforma nova >> ele ja sacou uma vez
+investimento|coloquei 2 mil em cripto e agora cobram imposto pra sacar >> se eu pagar eles liberam?
+emprestimo|ofereceram emprestimo pra negativado, so pagar 180 de seguro antes >> falaram que devolvem se nao aprovar
+emprestimo|paguei a taxa do emprestimo e agora pediram outra >> ja foram 400 reais
+boleto|o boleto da faculdade veio com nome de outra empresa >> ja paguei
+boleto|recebi um boleto da internet por email, como sei se e verdadeiro? >> o valor ta igual ao de sempre
+qr|vi um qr code colado em cima do outro no estacionamento >> ja escaneei mas nao paguei
+qr|o qr code do restaurante abriu uma pagina pedindo meu email >> preenchi
+multa|recebi multa de transito por mensagem com desconto se pagar hoje >> nem carro eu tenho
+multa|dizem que minha cnh vai ser suspensa em 24 horas >> tem um link do detran
+cpf|a receita mandou mensagem que meu cpf vai ser cancelado >> tenho uma pendencia de verdade
+cpf|abriram uma conta no meu nome >> descobri pela carta de cobranca
+meus-dados|meus dados vazaram na internet >> o que podem fazer com meu cpf?
+meus-dados|mandei foto do meu rg pra uma pessoa que nao conheco >> ela tambem pediu selfie
+chantagem|uma pessoa gravou uma chamada de video minha e ta pedindo dinheiro >> ela tem a lista dos meus seguidores
+chantagem|recebi email dizendo que gravaram minha camera >> tem uma senha antiga minha no email
+sequestro|ligaram dizendo que sequestraram minha irma >> eu ouvi uma pessoa chorando
+sequestro|disseram que meu pai sofreu acidente e precisa de deposito pro hospital >> nao consigo falar com ele
+amor|conheci um engenheiro pela internet, ele ta preso numa plataforma e precisa de ajuda >> a gente conversa todo dia ha 3 meses
+amor|minha mae namora pela internet e ja mandou 5 mil >> ela fica brava quando eu falo
+compras|achei um tenis de 900 por 150 num site que nunca vi >> so aceita pix
+compras|comprei num perfil do instagram e nao entregaram >> pararam de responder
+instagram|perdi minha conta do instagram >> estao postando investimento nela
+instagram|chegou direct dizendo que violei direitos autorais >> pediram meu login pra recorrer
+boletim|como registro um boletim de ocorrencia de golpe? >> precisa ir na delegacia?
+chip|meu chip parou de funcionar do nada >> chegou email de troca de senha do banco
+proteger|quero ajudar minha avo a nao cair em golpe >> ela tem 78 anos e usa whatsapp
+proteger|o que eu faco pra deixar meu celular mais seguro? >> nao sei mexer muito
+limpar|meu celular ta sem espaco pra nada >> tenho um app de limpeza, adianta?
+adware|toda hora abre propaganda na tela do meu celular >> comecou depois que baixei uma lanterna
+mineracao|meu celular fica pelando mesmo parado no sofa >> sera que tem alguem minerando bitcoin nele?
+espiao|acho que meu ex colocou um programa pra me vigiar >> ele sabe onde eu estou sempre
+espiao|tem como saber se meu telefone ta grampeado? >> eu falo de uma coisa e aparece propaganda dela
+|bom dia, voce e um robo? >> e meus dados ficam onde?
+|me conta uma piada >> ta bom entao me ajuda a escolher um celular
+|to com medo de tudo na internet >> minha vizinha perdeu 10 mil reais
+|obrigado, me ajudou muito >> vou contar pra minha familia
+|recebi uma coisa estranha hoje >> era um audio de um numero desconhecido

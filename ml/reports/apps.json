@@ -1,0 +1,116 @@
+{
+ "apps": 1008381,
+ "maliciosos": 369906,
+ "sinais": 4302,
+ "no_futuro": [
+  {
+   "treino_ate": 2020,
+   "teste": 2021,
+   "virus": 35627,
+   "pega": 0.841,
+   "pega_ineditos": 0.854,
+   "pega_escondido_em_app_legitimo": 0.496,
+   "alarme_falso": 0.0083,
+   "fdroid_acusados": "0 de 30"
+  },
+  {
+   "treino_ate": 2020,
+   "teste": 2022,
+   "virus": 41648,
+   "pega": 0.799,
+   "pega_ineditos": 0.81,
+   "pega_escondido_em_app_legitimo": 0.361,
+   "alarme_falso": 0.0046,
+   "fdroid_acusados": "0 de 30"
+  },
+  {
+   "treino_ate": 2020,
+   "teste": 2023,
+   "virus": 7892,
+   "pega": 0.621,
+   "pega_ineditos": 0.616,
+   "pega_escondido_em_app_legitimo": 0.249,
+   "alarme_falso": 0.0024,
+   "fdroid_acusados": "0 de 30"
+  },
+  {
+   "treino_ate": 2020,
+   "teste": 2024,
+   "virus": 794,
+   "pega": 0.48,
+   "pega_ineditos": 0.482,
+   "pega_escondido_em_app_legitimo": 0.178,
+   "alarme_falso": 0.0022,
+   "fdroid_acusados": "0 de 30"
+  },
+  {
+   "treino_ate": 2021,
+   "teste": 2022,
+   "virus": 41648,
+   "pega": 0.817,
+   "pega_ineditos": 0.833,
+   "pega_escondido_em_app_legitimo": 0.383,
+   "alarme_falso": 0.0075,
+   "fdroid_acusados": "0 de 30"
+  },
+  {
+   "treino_ate": 2021,
+   "teste": 2023,
+   "virus": 7892,
+   "pega": 0.673,
+   "pega_ineditos": 0.654,
+   "pega_escondido_em_app_legitimo": 0.352,
+   "alarme_falso": 0.0042,
+   "fdroid_acusados": "0 de 30"
+  },
+  {
+   "treino_ate": 2021,
+   "teste": 2024,
+   "virus": 794,
+   "pega": 0.518,
+   "pega_ineditos": 0.517,
+   "pega_escondido_em_app_legitimo": 0.272,
+   "alarme_falso": 0.0045,
+   "fdroid_acusados": "0 de 30"
+  },
+  {
+   "treino_ate": 2022,
+   "teste": 2023,
+   "virus": 7892,
+   "pega": 0.713,
+   "pega_ineditos": 0.696,
+   "pega_escondido_em_app_legitimo": 0.27,
+   "alarme_falso": 0.0048,
+   "fdroid_acusados": "1 de 30"
+  },
+  {
+   "treino_ate": 2022,
+   "teste": 2024,
+   "virus": 794,
+   "pega": 0.535,
+   "pega_ineditos": 0.535,
+   "pega_escondido_em_app_legitimo": 0.165,
+   "alarme_falso": 0.0041,
+   "fdroid_acusados": "1 de 30"
+  }
+ ],
+ "final": {
+  "corte": [
+   1.053,
+   14.796
+  ],
+  "alarme_falso": [
+   "0,5%",
+   "0,1%"
+  ],
+  "pega_2022_a_2025_reservados": [
+   0.887,
+   0.529
+  ],
+  "fdroid_acusados": [
+   0,
+   0
+  ],
+  "sinais_usados": 4300
+ }
+}

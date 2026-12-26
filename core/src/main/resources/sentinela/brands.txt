@@ -1,0 +1,38 @@
+# marca | dominios oficiais
+itau|itau.com.br itau-unibanco.com.br
+bradesco|bradesco.com.br banco.bradesco bradesco
+santander|santander.com.br santander.com
+bancodobrasil|bb.com.br bancodobrasil.com.br
+caixa|caixa.gov.br caixa.com.br
+nubank|nubank.com.br nu.com.br
+bancointer|bancointer.com.br inter.co
+c6bank|c6bank.com.br
+picpay|picpay.com
+mercadopago|mercadopago.com.br mercadopago.com
+mercadolivre|mercadolivre.com.br mercadolivre.com mercadolibre.com
+pagbank|pagbank.com.br
+pagseguro|pagseguro.com.br uol.com.br
+sicredi|sicredi.com.br
+sicoob|sicoob.com.br
+correios|correios.com.br
+receitafederal|gov.br
+detran|gov.br
+inss|gov.br
+serasa|serasa.com.br serasaexperian.com.br
+magalu|magalu.com magazineluiza.com.br
+magazineluiza|magazineluiza.com.br magalu.com
+americanas|americanas.com.br
+shopee|shopee.com.br shopee.com
+amazon|amazon.com.br amazon.com amazonaws.com
+netflix|netflix.com
+whatsapp|whatsapp.com wa.me whatsapp.net
+instagram|instagram.com
+facebook|facebook.com fb.com
+google|google.com google.com.br googleapis.com
+icloud|icloud.com
+apple|apple.com
+microsoft|microsoft.com microsoftonline.com
+paypal|paypal.com
+binance|binance.com
+metamask|metamask.io
+steamcommunity|steamcommunity.com

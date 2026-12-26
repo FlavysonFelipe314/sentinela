@@ -1,0 +1,43 @@
+{
+  "atalho_da_base": {
+    "regra": "https + www + sem caminho = legitimo",
+    "acuracia_sem_nenhuma_ia": 0.9956
+  },
+  "exemplos": {
+    "treino": {
+      "golpe": 38467,
+      "legitimo": 151332
+    },
+    "validacao": {
+      "golpe": 5335,
+      "legitimo": 21386
+    },
+    "teste": {
+      "golpe": 11537,
+      "legitimo": 43078
+    }
+  },
+  "teste": {
+    "roc_auc_float": 0.8766,
+    "roc_auc_int8": 0.8764,
+    "pr_auc_int8": 0.7132,
+    "aviso": {
+      "limiar": 0.8356,
+      "recall": 0.3276,
+      "falso_positivo": 0.011
+    },
+    "bloqueio": {
+      "limiar": 0.9452,
+      "recall": 0.1597,
+      "falso_positivo": 0.0009
+    }
+  },
+  "teste_sem_hospedagem_gratuita": {
+    "roc_auc_int8": 0.8719,
+    "aviso": {
+      "limiar": 0.8356,
+      "recall": 0.3206,
+      "falso_positivo": 0.011
+    }
+  }
+}

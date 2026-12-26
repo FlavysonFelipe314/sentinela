@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <!-- 10.0.2.2 é o computador visto de dentro do emulador; não existe em um celular de verdade. -->
+    <domain-config cleartextTrafficPermitted="true"><domain>10.0.2.2</domain></domain-config>
+</network-security-config>
