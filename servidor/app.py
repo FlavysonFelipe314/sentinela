@@ -3,7 +3,7 @@
 Existe para a chave da conta não ir dentro do APK. Não guarda nem registra conversa: só contadores em memória.
 As ferramentas são executadas no celular; aqui só passam o pedido e o resultado.
 """
-import asyncio, collections, contextlib, json, os, pathlib, re, time
+import asyncio, collections, contextlib, ipaddress, json, os, pathlib, re, time
 
 import httpx
 from fastapi import FastAPI, Request
@@ -25,6 +25,10 @@ DAY_USD = float(os.environ.get("TETO_USD_DIA", "0.50"))
 DAY_DEVICE = int(os.environ.get("PEDIDOS_DIA_APARELHO", "200"))
 MINUTE_IP = int(os.environ.get("PEDIDOS_MINUTO_IP", "30"))
 PROXY = os.environ.get("ATRAS_DE_PROXY") == "1"
+# https://www.cloudflare.com/ips (conferido em 26/12/2026)
+CLOUDFLARE = [ipaddress.ip_network(x) for x in """173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18
+190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22
+2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32""".split()]
 MAX_BODY, MAX_CHARS, MAX_TEXT, MAX_MESSAGES = 200_000, 40_000, 8_000, 60
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -115,6 +119,18 @@ async def talk(messages):
 def no(status, text): return JSONResponse({"erro": text}, status)
 
 
+def origin(headers, peer):
+    """IP de quem pediu. Só acredita no cabeçalho do Cloudflare quando a conexão veio mesmo dele."""
+    # Atrás do Traefik, o último endereço da lista é o que ele mesmo viu; os anteriores podem ser forjados.
+    ip = (headers.get("x-forwarded-for", "").split(",")[-1].strip() if PROXY else "") or peer
+    try:
+        if PROXY and any(ipaddress.ip_address(ip) in n for n in CLOUDFLARE):
+            real = ipaddress.ip_address(headers.get("cf-connecting-ip", ""))
+            return str(ipaddress.ip_network(f"{real}/64", strict=False)) if real.version == 6 else str(real)  # em IPv6, uma casa tem um /64 inteiro
+    except ValueError: pass
+    return ip
+
+
 @app.post("/v1/conversa")
 async def chat(req: Request):
     raw = b""
@@ -126,9 +142,7 @@ async def chat(req: Request):
     try: messages = clean(json.loads(raw).get("mensagens"))
     except (ValueError, AttributeError): messages = None
     if messages is None: return no(400, "Pedido inválido.")
-    # Atrás do Traefik, o último endereço da lista é o que ele mesmo viu; os anteriores podem ser forjados.
-    ip = req.headers.get("x-forwarded-for", "").split(",")[-1].strip() if PROXY else ""
-    refused = meter.allow(device, ip or (req.client.host if req.client else "?"))
+    refused = meter.allow(device, origin(req.headers, req.client.host if req.client else "?"))
     if refused: return no(429, refused)
     return StreamingResponse(talk(messages), media_type="application/x-ndjson", headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
 

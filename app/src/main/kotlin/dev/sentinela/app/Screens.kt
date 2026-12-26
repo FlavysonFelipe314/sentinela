@@ -241,7 +241,7 @@ private fun OnlineChatCard(on: Boolean, onChange: (Boolean) -> Unit) = Panel(pad
     }
     if (ask) AlertDialog({ ask = false }, title = { Text("Conversar pela internet?") }, confirmButton = { Button({ ask = false; onChange(true) }) { Text("Aceitar e ligar") } }, dismissButton = { TextButton({ ask = false }) { Text("Agora não") } }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("O que você escrever aqui vai para o servidor do Sentinela e para o Ollama, empresa que roda a IA, principalmente nos Estados Unidos.")
+            Text("O que você escrever aqui vai para o servidor do Sentinela e para o Ollama, empresa que roda a IA, principalmente nos Estados Unidos. No caminho passa pelo Cloudflare, que protege o servidor.")
             Text("Se a conversa pedir, a IA consulta este celular: apps instalados e suas permissões, alertas, bateria e memória. O resultado vai junto. Ela só consulta, não muda nada.")
             Text("CPF, telefone, cartão, e-mail e códigos são escondidos antes de sair. Nomes e o resto do texto não são.")
             Text("O servidor do Sentinela não guarda a conversa, e o Ollama declara que também não guarda nem treina com ela.")

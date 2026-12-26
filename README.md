@@ -104,7 +104,7 @@ Na PhiUSIIL, todo site legítimo tem a forma `https://www.dominio`, sem caminho.
 - Outros leitores de QR só são cobertos quando abrem o link no navegador padrão.
 - O Android não deixa um app apagar o cache de outros; a limpeza usa a tela do sistema.
 - A versão 0.8 foi testada em emulador (Android 14) com o servidor no computador, mas não em um celular nem publicada.
-- Com a conversa online, o servidor e o Ollama leem o texto para responder. TLS protege o caminho, não esconde deles.
+- Com a conversa online, o servidor e o Ollama leem o texto para responder. Se o domínio usa o proxy do Cloudflare, ele também tem acesso, porque o HTTPS é aberto lá. TLS protege o caminho, não esconde deles.
 - Os limites do servidor ficam na memória: reiniciar zera. O identificador do aparelho é sorteado e pode ser trocado por quem quiser abusar; por isso há também limite por IP e teto de gasto.
 - A lista de sites de golpe não pôde ser conferida com o código SHA-256 publicado pelo projeto de origem, que não correspondia à versão disponível.
 - Não detecta espiões avançados, como o Pegasus, e a mineração só é percebida se o código não estiver disfarçado. Use junto com o Play Protect. Mostra quanto cada app enviou fora da tela, mas não o conteúdo nem o destino.

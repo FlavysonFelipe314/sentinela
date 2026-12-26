@@ -36,6 +36,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.ask(ok)[0].status_code, 200)
         ok[2]["tool_name"] = "outra"; self.assertEqual(self.ask(ok)[0].status_code, 400)
 
+    def test_ip_real_so_vale_vindo_do_cloudflare(self):
+        with mock.patch.object(s, "PROXY", True):
+            ip = lambda seen, real: s.origin({"x-forwarded-for": seen, "cf-connecting-ip": real}, "10.0.0.2")
+            self.assertEqual(ip("9.9.9.9, 172.70.1.1", "200.1.2.3"), "200.1.2.3")
+            self.assertEqual(ip("172.70.1.1, 45.5.5.5", "200.1.2.3"), "45.5.5.5")  # direto no servidor, com cabeçalho forjado
+            self.assertEqual(ip("172.70.1.1", "2804:1:2:3:aaaa::1"), ip("172.70.1.1", "2804:1:2:3:bbbb::9"))
+            self.assertEqual(ip("172.70.1.1", "lixo"), "172.70.1.1")
+        self.assertEqual(s.origin({"x-forwarded-for": "1.1.1.1"}, "10.0.0.2"), "10.0.0.2")
+
     def test_recusa_pedidos_ruins(self):
         u = lambda t: [{"role": "user", "content": t}]
         for m in ([], None, "oi", [1], u("x" * 9000), u("x") * 61, u("x" * 7000) * 6, [{"role": "assistant", "content": "x"}], u(3)): self.assertEqual(self.ask(m)[0].status_code, 400, str(m)[:40])
