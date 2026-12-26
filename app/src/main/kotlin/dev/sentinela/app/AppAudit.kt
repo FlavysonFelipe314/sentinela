@@ -19,12 +19,16 @@ import dev.sentinela.core.Reason
 import dev.sentinela.core.RiskLevel
 import dev.sentinela.core.Verdict
 import dev.sentinela.core.apps.AppAnalyzer
+import dev.sentinela.core.apps.SingleRun
 import java.io.File
 import java.security.MessageDigest
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Procura o perfil de trojans bancários e espiões comuns: fora da loja, escondido, com acessibilidade, SMS ou envio de dados. */
 class AppAudit(private val context: Context) {
     data class Finding(val packageName: String, val label: String, val verdict: Verdict)
+    /** Andamento da verificação completa. [total] zero: ainda montando a lista. */
+    data class Progress(val done: Int = 0, val total: Int = 0, val app: String = "")
     data class Storage(val freeBytes: Long, val totalBytes: Long)
 
     /** [sent] e [busyMs] vêm de [DataUsage]; [code], da análise do arquivo do app. */
@@ -35,8 +39,11 @@ class AppAudit(private val context: Context) {
     /** O próprio Sentinela e o auxiliar. Confere a assinatura: um app falso com o mesmo nome continua sendo checado. */
     private fun isOurs(pkg: String) = pkg == context.packageName || context.packageManager.checkSignatures(context.packageName, pkg) == PackageManager.SIGNATURE_MATCH
 
-    /** Todos os apps, ou só [only] quando um app acaba de ser instalado. [onProgress] recebe quantos já foram e o total. */
-    fun scan(only: String? = null, onProgress: (Int, Int) -> Unit = { _, _ -> }): List<Finding> {
+    /** Todos os apps, ou só [only] quando um app acaba de ser instalado. Tela, conversa e segundo plano dividem a mesma verificação completa. */
+    fun scan(only: String? = null): List<Finding> = if (only != null) read(only) else
+        full.run { try { read(null) } finally { progress.value = Progress() } }.filter { runCatching { context.packageManager.getPackageInfo(it.packageName, 0) }.isSuccess } // pode ter sido removido durante a espera
+
+    private fun read(only: String?): List<Finding> {
         val pm = context.packageManager
         val accessible = context.getSystemService(AccessibilityManager::class.java)
             .getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK).mapNotNull { it.resolveInfo?.serviceInfo?.packageName }.toSet()
@@ -48,9 +55,8 @@ class AppAudit(private val context: Context) {
         val apps = (only?.let(::listOf) ?: pm.getInstalledPackages(0).map { it.packageName }).filter { !isOurs(it) }
             .mapNotNull { runCatching { pm.getPackageInfo(it, 0) }.getOrNull() }.filter { it.applicationInfo?.run { flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0 } == true }
         val found = apps.mapIndexedNotNull { i, info ->
-            val pkg = info.packageName; val app = info.applicationInfo!!; val label = app.loadLabel(pm).toString(); val store = installer(pkg) in STORES
+            val pkg = info.packageName; val app = info.applicationInfo!!; val label = app.loadLabel(pm).toString(); if (only == null) progress.value = Progress(i, apps.size, label); val store = installer(pkg) in STORES
             val verdict = assess(Signals(store, pkg in accessible, pkg !in launchable, SYSTEM_NAME.containsMatchIn(label.trim()), pkg in admins, pkg in listeners, sent[pkg] ?: 0, busy[pkg] ?: 0, Knowledge.shared.spies.find(pkg, certificates(pkg)), code(info, store)))
-            onProgress(i + 1, apps.size)
             Finding(pkg, label, verdict).takeIf { verdict.level != RiskLevel.SAFE }
         }.sortedByDescending { it.verdict.score }
         val bad = found.filter { it.verdict.level == RiskLevel.DANGEROUS }.map { it.packageName }.toSet(); val scan = context.getSharedPreferences("scan", Context.MODE_PRIVATE)
@@ -100,6 +106,8 @@ class AppAudit(private val context: Context) {
     }.getOrNull()
 
     companion object {
+        private val full = SingleRun<List<Finding>>()
+        val progress = MutableStateFlow(Progress())
         private val STORES = setOf("com.android.vending", "com.sec.android.app.samsungapps", "com.huawei.appmarket", "com.xiaomi.mipicks", "com.xiaomi.market", "com.amazon.venezia", "org.fdroid.fdroid", "com.heytap.market", "com.oppo.market")
 
         private val SYSTEM_NAME = Regex("^(google play services|serviços do google play|system (update|service)s?|atualização do (sistema|android)|android system|sistema( android)?|configurações|settings|wi-?fi|sync service)$", RegexOption.IGNORE_CASE)

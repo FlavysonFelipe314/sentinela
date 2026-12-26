@@ -78,6 +78,8 @@ class MainActivity : ComponentActivity() {
     private var chatOn by mutableStateOf(false)
     private val talk by lazy { PhoneTools(applicationContext, guard, ::protection).let { t -> CloudChat(link::send, t::run) } }
     private var online by mutableStateOf(OnlineState())
+    /** Fica guardado ao trocar de tela: voltar para Apps atualiza sem apagar o que já se sabe. */
+    private var findings by mutableStateOf<List<AppAudit.Finding>?>(null)
     private val guard by lazy { Guard.get(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -167,10 +169,10 @@ class MainActivity : ComponentActivity() {
             Screen.Audit -> {
                 val audit = remember { AppAudit(this) }
                 var selfTest by remember { mutableStateOf<String?>(null) }
-                var progress by remember { mutableStateOf(0 to 0) }; var again by remember { mutableIntStateOf(0) }; var plan by remember { mutableStateOf(AppWatch.plan(this)) }
-                val findings by produceState<List<AppAudit.Finding>?>(null, resumes, again) { value = null; value = withContext(Dispatchers.Default) { audit.scan { i, n -> progress = i to n } } }
+                val progress by AppAudit.progress.collectAsState(); var again by remember { mutableIntStateOf(0) }; var plan by remember { mutableStateOf(AppWatch.plan(this)) }
+                LaunchedEffect(resumes, again) { findings = withContext(Dispatchers.Default) { audit.scan() } }
                 val uploads by produceState<List<String>?>(null, resumes) { value = withContext(Dispatchers.Default) { audit.topUploads() } }
-                AuditScreen(findings, remember(resumes) { audit.storage() }, progress = progress, last = remember(findings) { audit.last() }, plan = plan, onPlan = { plan = it; AppWatch.setPlan(this, it) }, onScan = { again++ },
+                AuditScreen(findings, remember(resumes) { audit.storage() }, progress = progress, last = remember(findings) { audit.last() }, plan = plan, onPlan = { plan = it; AppWatch.setPlan(this, it) }, onScan = { findings = null; again++ },
                     onUninstall = { launch(Intent(Intent.ACTION_DELETE, Uri.fromParts("package", it, null))) },
                     onAccessibility = { launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
                     onClean = { launch(Intent(StorageManager.ACTION_MANAGE_STORAGE)) }, uploads = uploads, onUsageAccess = { launch(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }, selfTest = selfTest, onSelfTest = { selfTest = "Testando…"; lifecycleScope.launch { selfTest = withContext(Dispatchers.Default) { guard.encoder.selfTest() } } })

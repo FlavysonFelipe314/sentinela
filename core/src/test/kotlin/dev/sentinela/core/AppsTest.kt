@@ -28,4 +28,14 @@ class AppsTest {
         assertTrue(ScanPlan().due(t, t.minusMinutes(15))); assertFalse(ScanPlan().due(t, t.minusMinutes(5)))
         assertFalse(ScanPlan(ScanPlan.Mode.MANUAL).due(t, null))
     }
+
+    @Test fun `verificacao pedida duas vezes roda uma vez so`() {
+        val one = SingleRun<Int>(); val runs = java.util.concurrent.atomic.AtomicInteger(); val go = java.util.concurrent.CountDownLatch(1); val inside = java.util.concurrent.CountDownLatch(1)
+        val work = { runs.incrementAndGet(); inside.countDown(); go.await(); 7 }
+        val got = java.util.concurrent.ConcurrentLinkedQueue<Int>(); val first = Thread { got += one.run(work) }.apply { start() }; inside.await()
+        val others = List(3) { Thread { got += one.run(work) }.apply { start() } }; others.forEach { while (it.state != Thread.State.WAITING) Thread.sleep(1) }
+        go.countDown(); (others + first).forEach { it.join() }
+        assertEquals(listOf(7, 7, 7, 7), got.toList()); assertEquals(1, runs.get())
+        assertEquals("falhou", runCatching { one.run { error("falhou") } }.exceptionOrNull()?.message); assertEquals(8, one.run { 8 })
+    }
 }

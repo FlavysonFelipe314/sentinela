@@ -275,15 +275,15 @@ fun QrResult(r: QrAnalyzer.Result, raw: String, onOpen: (String) -> Unit, onCopy
 
 @Composable
 fun AuditScreen(findings: List<AppAudit.Finding>?, storage: AppAudit.Storage, onUninstall: (String) -> Unit, onAccessibility: () -> Unit, onClean: () -> Unit, selfTest: String?, onSelfTest: () -> Unit, uploads: List<String>? = null, onUsageAccess: () -> Unit = {},
-    progress: Pair<Int, Int> = 0 to 0, last: Pair<Long, Int>? = null, plan: ScanPlan = ScanPlan(), onPlan: (ScanPlan) -> Unit = {}, onScan: () -> Unit = {}) {
+    progress: AppAudit.Progress = AppAudit.Progress(), last: Pair<Long, Int>? = null, plan: ScanPlan = ScanPlan(), onPlan: (ScanPlan) -> Unit = {}, onScan: () -> Unit = {}) {
     val danger = findings?.count { it.verdict.level == RiskLevel.DANGEROUS } ?: 0
     val level = when { danger > 0 -> RiskLevel.DANGEROUS; !findings.isNullOrEmpty() -> RiskLevel.SUSPICIOUS; else -> RiskLevel.SAFE }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
-                ShieldRing(listOf(true), level.color, Modifier.size(190.dp), if (findings == null) progress.first / progress.second.coerceAtLeast(1).toFloat() else null, level != RiskLevel.SAFE)
+                ShieldRing(listOf(true), level.color, Modifier.size(190.dp), if (findings == null) progress.done / progress.total.coerceAtLeast(1).toFloat() else null, level != RiskLevel.SAFE)
                 Text(when { findings == null -> "Analisando os apps"; danger > 0 -> dangerTitle(danger); findings.isNotEmpty() -> "Confira ${findings.size} ${if (findings.size == 1) "app" else "apps"}"; else -> "Nenhum app suspeito" }, style = MaterialTheme.typography.headlineMedium)
-                Text(if (findings == null) "${progress.first} de ${progress.second} apps lidos" else "${last?.second ?: 0} apps analisados" + (last?.let { ", " + DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it.first)) } ?: ""), color = Mist)
+                Text(if (findings == null) { if (progress.total == 0) "Montando a lista de apps" else "${progress.done} de ${progress.total}: lendo ${progress.app}" } else "${last?.second ?: 0} apps analisados" + (last?.let { ", " + DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it.first)) } ?: ""), color = Mist)
                 Spacer(Modifier.height(6.dp)); Button(onScan, Modifier.height(52.dp), enabled = findings != null) { Text("Verificar agora") }
             }
         }

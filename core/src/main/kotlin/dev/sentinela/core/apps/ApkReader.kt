@@ -1,5 +1,6 @@
 package dev.sentinela.core.apps
 
+import java.io.DataInputStream
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -18,7 +19,7 @@ class ApkReader(private val hosts: Set<String>) {
         val tokens = HashSet<String>(); val hints = HashSet<Hint>()
         for (e in zip.entries()) {
             if (MINER_FILE.containsMatchIn(e.name)) hints += Hint.MINER
-            if (e.name.startsWith("classes") && e.name.endsWith(".dex") && e.size in 1..MAX_DEX) scan(zip.getInputStream(e).use { it.readBytes() }, tokens, hints)
+            if (e.name.startsWith("classes") && e.name.endsWith(".dex") && e.size in 1..MAX_DEX) scan(ByteArray(e.size.toInt()).also { DataInputStream(zip.getInputStream(e)).use { s -> s.readFully(it) } }, tokens, hints)
         }
         val permissions = HashSet<String>()
         for ((tag, a) in manifest) {
@@ -37,9 +38,10 @@ class ApkReader(private val hosts: Set<String>) {
             var p = b.getInt(table + 4 * i); if (p < 0 || p >= dex.size) continue
             while (p < dex.size && dex[p] < 0) p++
             p++
-            var end = p; val limit = minOf(p + MAX_TEXT, dex.size)
-            while (end < limit && dex[end] != 0.toByte()) end++
-            if (end >= limit || end == p) continue
+            var end = p; val limit = minOf(p + MAX_TEXT, dex.size); var useful = false
+            // Só vira texto o que pode interessar: são centenas de milhares por app, e o celular sofre para criar todos.
+            while (end < limit && dex[end] != 0.toByte()) { if (!useful) STARTS[dex[end].toInt() and 0xFF]?.let { l -> useful = l.any { it.at(dex, end) } }; end++ }
+            if (!useful || end >= limit || end == p) continue
             val s = String(dex, p, end - p, Charsets.ISO_8859_1)
             if (s[0] == 'L' && s.last() == ';') {
                 if (s == "Ldalvik/system/DexClassLoader;") hints += Hint.LOADER
@@ -50,6 +52,8 @@ class ApkReader(private val hosts: Set<String>) {
             }
         }
     }
+
+    private fun ByteArray.at(dex: ByteArray, p: Int): Boolean { if (p + size > dex.size) return false; for (i in indices) if (dex[p + i] != this[i]) return false; return true }
 
     /** Elementos do manifesto binário: nome e atributos de texto. */
     private fun elements(raw: ByteArray): List<Pair<String, Map<String, String>>> {
@@ -91,6 +95,8 @@ class ApkReader(private val hosts: Set<String>) {
         const val MAX_DEX = 40_000_000L; const val MAX_TEXT = 160
         val ADS = listOf("Lcom/google/android/gms/ads/", "Lcom/facebook/ads/", "Lcom/applovin/", "Lcom/unity3d/ads/", "Lcom/startapp/", "Lcom/inmobi/", "Lcom/ironsource/", "Lcom/vungle/", "Lcom/mopub/")
         val MINER = listOf("stratum+tcp", "stratum+ssl", "xmrig", "cryptonight", "randomx", "coinhive", "minexmr", "supportxmr", "nanopool")
+        /** Trechos que [scan] procura, pela primeira letra. */
+        val STARTS = arrayOfNulls<List<ByteArray>>(256).also { a -> (listOf("://", "Ldalvik/system/DexClassLoader;") + ADS + MINER).map { it.toByteArray() }.groupBy { it[0].toInt() }.forEach { (c, l) -> a[c] = l } }
         val MINER_FILE = Regex("(?i)(xmrig|cpuminer|minerd|randomx|cryptonight)")
     }
 }
