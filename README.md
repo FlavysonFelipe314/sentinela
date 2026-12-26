@@ -206,6 +206,6 @@ Abra uma [issue](https://github.com/FlavysonFelipe314/sentinela/issues) contando
 
 ## Créditos
 
-Código sob a [licença MIT](LICENSE). Modelos e listas de terceiros seguem as licenças deles, reunidas em [LICENCAS-DE-TERCEIROS.md](LICENCAS-DE-TERCEIROS.md): LAMDA, Echap, Phishing.Database, malware-filter, multilingual-e5, PhiUSIIL, SMS Spam Collection e Tranco. A página usa as fontes Bricolage Grotesque e Instrument Sans (SIL OFL).
+Código sob a [licença MIT](LICENSE). Modelos e listas de terceiros seguem as licenças deles, reunidas em [LICENCAS-DE-TERCEIROS.md](LICENCAS-DE-TERCEIROS.md): LAMDA, Echap, Phishing.Database, malware-filter, multilingual-e5, PhiUSIIL, SMS Spam Collection e Tranco. A página usa a fonte Instrument Sans (SIL OFL).
 
 Feito por [Flavyson Felipe](https://www.linkedin.com/in/flavysonfelipe/), com apoio do Claude Code.
