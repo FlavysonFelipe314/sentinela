@@ -135,6 +135,8 @@ docker run -p 8787:8787 -e OLLAMA_API_KEY sentinela-servidor
 cd servidor && python -m unittest
 ```
 
+Sem chave, use o `docker-compose.yml`, que sobe o Ollama ao lado. Autentique uma vez com `docker compose exec ollama ollama signin`.
+
 Variáveis opcionais: `MODELO` (gemma4), `TETO_USD_DIA` (0.50), `PEDIDOS_DIA_APARELHO` (200), `PEDIDOS_MINUTO_IP` (30).
 
 A rede neural (59 MB) fica em `app/src/main/assets/neural/`. Para gerá-la, baixe `onnx/model_int8.onnx` e `tokenizer.json` de [Xenova/multilingual-e5-small](https://huggingface.co/Xenova/multilingual-e5-small), salve como `e5-small-int8.onnx` e `e5-tokenizer.json` em `ml/models/` e rode `python ml/run.py prune`.

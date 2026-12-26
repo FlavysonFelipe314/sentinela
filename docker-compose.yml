@@ -1,0 +1,22 @@
+# Serviço da conversa online + Ollama, para o Coolify. Só a api recebe domínio; o Ollama fica na rede interna.
+# Na primeira vez, no terminal do contêiner ollama, rode  ollama signin  e abra o link que aparecer.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: servidor/Dockerfile
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      MODELO: ${MODELO:-gemma4:cloud}
+      TETO_USD_DIA: ${TETO_USD_DIA:-0.50}
+    expose: ["8787"]
+    depends_on: [ollama]
+    restart: unless-stopped
+    mem_limit: 256m
+  ollama:
+    image: ollama/ollama:0.40.26
+    volumes: ["ollama:/root/.ollama"]  # guarda o login; sem isto, cada publicação pediria o link de novo
+    restart: unless-stopped
+    mem_limit: 1g
+volumes:
+  ollama:
