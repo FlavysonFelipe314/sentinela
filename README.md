@@ -1,15 +1,15 @@
-# Sentinela
+<p align="center"><img src="docs/img/icone.svg" width="110" alt="Ícone do Sentinela"></p>
+<h1 align="center">Sentinela</h1>
+<p align="center">Um guarda com IA para o celular: verifica links, QR codes, mensagens e apps antes que virem golpe.<br>
+Android, em português, com a análise feita dentro do aparelho.</p>
 
-App Android que verifica links, QR codes e mensagens **antes** que virem golpe. A análise roda inteira no aparelho. A internet é opcional e vem desligada. Ela tem duas chaves separadas: baixar listas de golpe, que não envia nada da pessoa, e conversar com a IA, que envia a conversa depois de um aceite.
+![Tela inicial, link de golpe barrado e conversa com a IA](docs/img/capa.webp)
 
-<p>
-<img src="docs/screenshots/inicio.png" width="240" alt="Tela inicial">
-<img src="docs/screenshots/apps.png" width="240" alt="Verificação de apps com apps simulados">
-<img src="docs/screenshots/alerta-link.png" width="240" alt="Link de golpe segurado">
-<img src="docs/screenshots/assistente.png" width="240" alt="Assistente respondendo sobre Pix">
-</p>
+A internet é opcional e vem desligada. Ela tem duas chaves separadas: baixar listas de golpe, que não envia nada da pessoa, e conversar com a IA, que envia a conversa depois de um aceite.
 
-## O que faz
+> Este repositório tem só o código. Não há APK pronto para baixar: veja [como rodar](#rodar-pelo-código).
+
+## O que ele faz
 
 | Guarda | Como funciona |
 |---|---|
@@ -26,16 +26,38 @@ App Android que verifica links, QR codes e mensagens **antes** que virem golpe. 
 
 Todo alerta explica o motivo em português.
 
-## Arquitetura
+| Verificação de apps | Mensagem suspeita |
+|:---:|:---:|
+| <img src="docs/img/apps.webp" width="300" alt="Dois apps perigosos encontrados"> | <img src="docs/img/mensagem.webp" width="300" alt="Mensagem de falso parente reconhecida"> |
 
+Os apps perigosos dos prints são [simulados e inofensivos](testes/simulados), feitos para testar o Sentinela.
+
+## Como funciona
+
+```mermaid
+flowchart LR
+    subgraph C[Celular]
+      E[Link, QR, mensagem ou app] --> R[Regras explicáveis]
+      E --> N[Modelos de IA locais]
+      R --> V[Veredito com o motivo]
+      N --> V
+      V --> A[Assistente]
+      A <--> F[11 ferramentas, só de consulta]
+    end
+    A <-->|opcional, dados pessoais mascarados| S[servidor/]
+    S <--> L[LLM no Ollama Cloud]
 ```
-ml/    Python: treino, avaliação e exportação dos modelos
-core/  Kotlin puro: motor de detecção, busca, relatórios e assistente
-app/   Android: Compose, CameraX, ONNX Runtime, NotificationListenerService
-testes/ Apps simulados e inofensivos, um para cada tipo de ameaça
-servidor/ Ponte em Python entre o app e o LLM na nuvem
-bench/ Avaliação do LLM e análise de APKs no computador (não vai para o app)
-```
+
+| Pasta | Responsabilidade |
+|---|---|
+| [`core`](core) | Kotlin puro: motor de detecção, busca, relatórios e assistente |
+| [`app`](app) | Android: Compose, CameraX, ONNX Runtime e leitura de notificações |
+| [`servidor`](servidor) | Ponte em Python entre o app e o LLM, com os limites de uso |
+| [`ml`](ml) | Treino, avaliação e exportação dos modelos |
+| [`bench`](bench) | Avaliação do LLM e de APKs no computador (não vai para o app) |
+| [`testes/simulados`](testes/simulados) | Apps inofensivos, um para cada tipo de ameaça |
+
+### Decisões de projeto
 
 - **Rede neural no aparelho.** O multilingual-e5-small (int8) entende mensagens e perguntas. Cortar o vocabulário para português e inglês reduziu o modelo de 118 para 59 MB, com embeddings idênticos nas 60 frases comparadas.
 - **Regras explicáveis.** Cada evidência tem um peso e elas são combinadas por noisy-OR. Se a rede neural falhar, o app segue com as regras.
@@ -71,7 +93,7 @@ Até a versão 0.5, a internet ficava em um segundo app e o Android garantia que
 
 O que ele baixa é tratado como dado não confiável: site popular nunca é barrado pela lista, que de fato inclui endereços da Amazon e do Mercado Livre.
 
-## Resultados
+## Avaliação da IA
 
 Medidos em dados separados do treino. Detalhes e limitações em [docs/MODELOS.md](docs/MODELOS.md).
 
@@ -97,26 +119,45 @@ Os conjuntos são pequenos e escritos por quem fez o sistema. Mostram que a rede
 
 Na PhiUSIIL, todo site legítimo tem a forma `https://www.dominio`, sem caminho. A regra "tem essa forma = legítimo" acerta **99,56%** sem IA nenhuma. Um modelo treinado na URL crua decora esse atalho e parece excelente. Por isso o modelo daqui vê apenas o domínio, sem `www`, e nenhum domínio aparece em dois conjuntos.
 
-## Limites
+## Limites de uso do servidor
+
+O servidor existe para a chave da conta nunca ir dentro do app, e para ninguém gastar os créditos de quem o hospeda sem freio.
+
+| Limite | Padrão | Variável |
+|---|---:|---|
+| Gasto por dia, somando todo mundo | US$ 0,50 | `TETO_USD_DIA` |
+| Mensagens por aparelho, por dia | 200 | `PEDIDOS_DIA_APARELHO` |
+| Mensagens por endereço IP, por minuto | 30 | `PEDIDOS_MINUTO_IP` |
+| Conversas ao mesmo tempo | 3 | `SIMULTANEOS` |
+| Tamanho da conversa | 60 mensagens, 40 mil caracteres | fixo no código |
+| Tamanho da resposta | 500 tokens | fixo no código |
+
+- Cada consulta que a IA faz ao celular também conta como mensagem.
+- O gasto é estimado pelos preços em `USD_ENTRADA` e `USD_SAIDA`, por milhão de tokens. Ao trocar de modelo, ajuste os dois. Pedidos em andamento ainda terminam, então o total pode passar um pouco do teto.
+- Os contadores ficam na memória: reiniciar o serviço zera.
+- O identificador do aparelho é sorteado e pode ser trocado por quem quiser abusar. Por isso há também o limite por IP e o teto de gasto.
+
+## Limites conhecidos
 
 - Ausência de alerta **não** é garantia de segurança, e o app diz isso na tela.
 - Links abertos dentro do navegador interno de um app não passam pelo Sentinela.
 - Outros leitores de QR só são cobertos quando abrem o link no navegador padrão.
 - O Android não deixa um app apagar o cache de outros; a limpeza usa a tela do sistema.
-- A versão 0.8 foi testada em emulador (Android 14) com o servidor publicado, mas ainda não em um celular.
+- Testado em emulador (Android 14) e em um único celular, um realme C71 com Android 15. O leitor de QR ainda não foi testado com a câmera de verdade.
 - Com a conversa online, o servidor e o Ollama leem o texto para responder. Se o domínio usa o proxy do Cloudflare, ele também tem acesso, porque o HTTPS é aberto lá. TLS protege o caminho, não esconde deles.
-- Os limites do servidor ficam na memória: reiniciar zera. O identificador do aparelho é sorteado e pode ser trocado por quem quiser abusar; por isso há também limite por IP e teto de gasto.
 - A lista de sites de golpe não pôde ser conferida com o código SHA-256 publicado pelo projeto de origem, que não correspondia à versão disponível.
 - Não detecta espiões avançados, como o Pegasus, e a mineração só é percebida se o código não estiver disfarçado. Use junto com o Play Protect. Mostra quanto cada app enviou fora da tela, mas não o conteúdo nem o destino.
 - Para achar apps escondidos, usa `QUERY_ALL_PACKAGES`, que exige justificativa na Play Store.
 - Bateria, memória e velocidade da rede neural ainda não foram medidas em um aparelho.
 - O APK só traz bibliotecas para celulares ARM.
 
-## Como rodar
+## Rodar pelo código
 
 Requer JDK 21 e o Android SDK 36.
 
 ```
+git clone https://github.com/FlavysonFelipe314/sentinela
+cd sentinela
 ./gradlew :core:test :app:testDebugUnitTest
 ./gradlew :app:assembleDebug
 ```
@@ -137,7 +178,7 @@ cd servidor && python -m unittest
 
 Sem chave, use o `docker-compose.yml`, que sobe o Ollama ao lado. Autentique uma vez com `docker compose exec ollama ollama signin`.
 
-Variáveis opcionais: `MODELO` (gemma4), `TETO_USD_DIA` (0.50), `PEDIDOS_DIA_APARELHO` (200), `PEDIDOS_MINUTO_IP` (30).
+O modelo padrão é o gemma4; troque com a variável `MODELO`. As outras estão em [limites de uso](#limites-de-uso-do-servidor).
 
 A rede neural (59 MB) fica em `app/src/main/assets/neural/`. Para gerá-la, baixe `onnx/model_int8.onnx` e `tokenizer.json` de [Xenova/multilingual-e5-small](https://huggingface.co/Xenova/multilingual-e5-small), salve como `e5-small-int8.onnx` e `e5-tokenizer.json` em `ml/models/` e rode `python ml/run.py prune`.
 
@@ -148,18 +189,21 @@ pip install -r ml/requirements.txt
 python ml/run.py url messages prune neural search
 ```
 
-Bases: [PhiUSIIL](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset), [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) e [Tranco](https://tranco-list.eu).
-
 ## Próximos passos
 
 1. Reunir golpes reais em português, com consentimento e anonimizados, para uma avaliação confiável.
-2. Testar em aparelhos físicos e medir bateria e latência.
+2. Testar em mais aparelhos e medir bateria e latência.
 3. Avaliar a conversa com pessoas de fora.
 4. Troca de chaves pós-quântica entre o app e o servidor.
 
-## Fontes
+## Como contribuir
 
-- Características de apps: [LAMDA, IQSeC Lab](https://huggingface.co/datasets/IQSeC-Lab/LAMDA) (ICLR 2026), MIT. Mais de 1 milhão de apps do AndroZoo, de 2013 a 2025.
-- Apps espiões: [Echap, stalkerware-indicators](https://github.com/AssoEchap/stalkerware-indicators), CC-BY 4.0.
-- Sites de golpe que vêm no app: [Phishing.Database](https://github.com/Phishing-Database/Phishing.Database), MIT.
-- Sites recentes, pela Proteção online: [malware-filter](https://gitlab.com/malware-filter/phishing-filter), CC BY-SA 4.0.
+Abra uma [issue](https://github.com/FlavysonFelipe314/sentinela/issues) contando o problema ou a ideia, ou mande um pull request com os testes passando. Alarmes falsos e golpes que passaram ajudam muito: apague nomes, telefones e outros dados pessoais antes de enviar.
+
+**Não envie APKs maliciosos.** O nome do pacote e o SHA-256 bastam. Falhas de segurança têm um caminho próprio, em [SECURITY.md](SECURITY.md).
+
+## Créditos
+
+Código sob a [licença MIT](LICENSE). Modelos e listas de terceiros seguem as licenças deles, reunidas em [LICENCAS-DE-TERCEIROS.md](LICENCAS-DE-TERCEIROS.md): LAMDA, Echap, Phishing.Database, malware-filter, multilingual-e5, PhiUSIIL, SMS Spam Collection e Tranco.
+
+Feito por [Flavyson Felipe](https://www.linkedin.com/in/flavysonfelipe/), com apoio do Claude Code.

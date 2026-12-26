@@ -39,7 +39,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
             it.maxHeapSize = "1g"
-            it.systemProperty("screenshots.dir", rootProject.file("docs/screenshots").path)
+            it.systemProperty("screenshots.dir", layout.buildDirectory.dir("telas").get().asFile.path)
         }
     }
 }
