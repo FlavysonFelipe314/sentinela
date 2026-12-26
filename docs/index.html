@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinela: um guarda com IA contra golpes no Android</title>
+<meta name="description" content="App Android de código aberto que verifica links, QR codes, mensagens e apps antes que virem golpe, com a análise feita no próprio celular.">
+<meta name="theme-color" content="#3ddc97">
+<meta property="og:title" content="Sentinela">
+<meta property="og:description" content="Um guarda com IA contra golpes no Android. Código aberto, e a análise fica no celular.">
+<meta property="og:image" content="https://flavysonfelipe314.github.io/sentinela/img/cartao.png">
+<meta property="og:url" content="https://flavysonfelipe314.github.io/sentinela/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav">
+  <a class="logo" href="#topo"><img src="img/icone.svg" alt="" width="34" height="34">Sentinela</a>
+  <nav aria-label="Principal"><a href="#teste">Teste</a><a href="#recursos">Recursos</a><a href="#engenharia">Por dentro</a><a href="#perguntas">Perguntas</a></nav>
+  <a class="btn small" href="https://github.com/FlavysonFelipe314/sentinela">Ver o código</a>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div class="intro">
+      <h1>O link é golpe?<br>O Sentinela olha antes de você.</h1>
+      <p>Ele confere links, QR codes, mensagens e apps no Android, e explica em português o que achou.</p>
+      <div class="row"><a class="btn" href="https://github.com/FlavysonFelipe314/sentinela">Ver no GitHub</a><a class="link" href="#teste">Você cairia? Faça o teste</a></div>
+      <small>Projeto de código aberto, para quem quer ler, estudar ou compilar.</small>
+    </div>
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="chat">
+          <div class="who"><i aria-hidden="true">?</i><div><b>Número desconhecido</b><span>agora</span></div></div>
+          <p class="bubble">Itaú informa: sua conta será bloqueada HOJE. Atualize seus dados para continuar usando:<button id="open" type="button">banco-itau-seguro.xyz/atualizar</button></p>
+          <p class="hint">Toque no link. Aqui é seguro.</p>
+        </div>
+        <img class="alert" src="img/link.webp" alt="Tela do Sentinela: O Sentinela segurou este link. Provável golpe, porque usa o nome itau, mas não é o site oficial." width="540" height="1129">
+      </div>
+      <button class="again" id="again" type="button">Ver de novo</button>
+    </div>
+  </div>
+</section>
+
+<section class="quiz" id="teste">
+  <div class="wrap">
+    <div class="head"><h2>Você cairia?</h2><p class="lead">Seis mensagens de exemplo. Decida se é golpe e compare com a resposta que o Sentinela deu para cada uma.</p></div>
+    <div class="game" id="game">
+      <div class="msg"><span class="count" id="count">Mensagem 1 de 6</span><blockquote id="text">Seu cartão foi clonado, senhor. Corte ao meio sem danificar o chip que o motoboy do banco já vai retirar</blockquote>
+        <div class="pick" id="pick"><button type="button" data-a="1">É golpe</button><button type="button" data-a="0">Parece verdade</button></div></div>
+      <div class="answer" id="answer" aria-live="polite"><p class="wait">A resposta aparece aqui.</p></div>
+    </div>
+    <p class="fine">As respostas são reais, calculadas pelo motor da versão 0.8.1 e copiadas para esta página. Nada do que você toca aqui é enviado.</p>
+  </div>
+</section>
+
+<section class="show" id="recursos">
+  <div class="wrap grid">
+    <div class="steps">
+      <article><h2>Barra o link antes de abrir</h2><p>Como navegador padrão, ele recebe o link tocado em outro app, analisa e só então repassa. Link sem sinal de risco passa direto, sem nenhuma tela.</p><img src="img/link.webp" alt="Link de golpe barrado" loading="lazy" width="540" height="1129"></article>
+      <article><h2>Lê os apps por dentro</h2><p>Uma IA lê o código de cada app no próprio celular, sem executar nada. Procura vírus, mineração escondida, anúncio abusivo e perfil de espião.</p><img src="img/apps.webp" alt="Dois apps perigosos encontrados" loading="lazy" width="540" height="1129"></article>
+      <article><h2>Reconhece a conversa de golpista</h2><p>Pedido de Pix com pressa, “mãe, troquei de número”, taxa para liberar prêmio. Ele aponta a tática usada, não só um sinal vermelho.</p><img src="img/mensagem.webp" alt="Mensagem de falso parente reconhecida" loading="lazy" width="540" height="1129"></article>
+      <article><h2>Conversa e investiga</h2><p>Conte o que aconteceu. Se você ligar a conversa online, a IA consulta o celular com 11 ferramentas que só leem, e responde com o que achou.</p><img src="img/assistente.webp" alt="Assistente explicando por que o celular está lento" loading="lazy" width="540" height="1129"></article>
+    </div>
+    <div class="frame" aria-hidden="true"><div class="phone"><div class="screen" id="shots"><img src="img/link.webp" alt="" class="on"><img src="img/apps.webp" alt=""><img src="img/mensagem.webp" alt=""><img src="img/assistente.webp" alt=""></div></div></div>
+  </div>
+  <div class="wrap"><p class="fine">Os apps perigosos das telas são simulados e inofensivos, feitos para testar o Sentinela.</p></div>
+</section>
+
+<section class="mask">
+  <div class="wrap">
+    <div class="head"><h2>O que é seu fica escondido</h2><p class="lead">A análise acontece no celular. A internet vem desligada, e só a conversa com a IA envia texto. Antes de sair, os dados pessoais são trocados por etiquetas.</p></div>
+    <div class="two">
+      <figure><figcaption>O que você escreve</figcaption><p>Oi, sou o Carlos, CPF <b>123.456.789-09</b>, e meu cartão é o <b>5500 1234 5678 9012</b>. Liguei para <b>(83) 99999-1234</b> e pediram o código <b>482913</b>. O link era <b>bit.ly/x9z-premio</b></p></figure>
+      <figure class="out"><figcaption>O que sai do celular</figcaption><p>Oi, sou o Carlos, CPF <b>[CPF]</b>, e meu cartão é o <b>[cartão]</b>. Liguei para <b>[telefone]</b> e pediram o código <b>[código]</b>. O link era <b>bit.ly/…</b></p></figure>
+    </div>
+    <p class="fine">Repare que o nome continua: ele não reconhece nomes, e o aplicativo avisa isso antes de você aceitar. <a href="privacidade/">Leia a página de privacidade</a>.</p>
+  </div>
+</section>
+
+<section class="inside" id="engenharia">
+  <div class="wrap">
+    <div class="head"><h2>Por dentro</h2><p class="lead">Kotlin e Jetpack Compose no app, Python no treino e no servidor. O selo de golpe sai de código que dá para explicar, nunca do modelo de linguagem.</p></div>
+    <div class="nums">
+      <div><strong>12 de 12</strong><p>golpes reconhecidos em mensagens novas, sem alarme falso nas 12 honestas.</p></div>
+      <div><strong>59 MB</strong><p>de rede neural no celular. Eram 118 MB, antes de cortar o vocabulário para português e inglês.</p></div>
+      <div><strong>176</strong><p>apps espiões e de vigilância reconhecidos, mesmo com nome e ícone trocados.</p></div>
+    </div>
+    <p class="fine">O conjunto de mensagens é pequeno e foi escrito por quem fez o sistema: mostra que a rede ajuda, não o acerto no mundo real. Olhando só o endereço, o modelo de links pega cerca de um golpe em cada três, por isso ele trabalha junto com regras e listas.</p>
+    <div class="notes">
+      <article><h3>A regra boba que acertava 99,56%</h3><p>Na base pública de links, todo site honesto tinha o mesmo formato. Uma regra de uma linha “acertava” quase tudo sem aprender nada. O modelo daqui vê só o domínio, para não decorar esse atalho.</p></article>
+      <article><h3>A IA conversa, o celular decide</h3><p>O modelo de linguagem pode pedir consultas, mas não executa ações nem dá o veredito. Frases com números ou endereços sem fonte são retiradas da resposta.</p></article>
+      <article><h3>Do celular para a nuvem, com medição</h3><p>O modelo de conversa já rodou no aparelho: ocupava 6 GB e levava 30 segundos por resposta. No servidor são cerca de 3 segundos, em troca de um aceite claro.</p></article>
+      <article><h3>Servidor com freio</h3><p>Limite por aparelho, por endereço IP e de gasto por dia. Ele não aceita instruções vindas do app e não registra conversas.</p></article>
+    </div>
+    <a class="link" href="https://github.com/FlavysonFelipe314/sentinela/blob/main/docs/MODELOS.md">Ver como cada modelo foi medido</a>
+  </div>
+</section>
+
+<section class="get" id="codigo">
+  <div class="wrap">
+    <div><h2>Leia, teste, melhore</h2><p class="lead">O código está aberto sob a licença MIT. Ainda não há um aplicativo pronto para baixar: por enquanto, é preciso compilar.</p>
+      <a class="btn big" href="https://github.com/FlavysonFelipe314/sentinela">Abrir no GitHub</a></div>
+    <div class="code"><pre><code>git clone https://github.com/FlavysonFelipe314/sentinela
+cd sentinela
+./gradlew :core:test
+./gradlew :app:assembleDebug</code></pre><p>Precisa do JDK 21 e do Android SDK 36. A conversa online só funciona com um servidor seu, e o guia explica como publicar.</p></div>
+  </div>
+</section>
+
+<section class="faq" id="perguntas">
+  <div class="wrap">
+    <h2>Perguntas</h2>
+    <div>
+    <details><summary>Ele substitui um antivírus?</summary><p>Não. Use junto com o Play Protect. Ele não detecta espiões avançados, como o Pegasus, e código disfarçado pode escapar. Quando não acha nada, a tela diz “Sem sinais de risco”, e não “seguro”.</p></details>
+    <details><summary>Ele lê as minhas mensagens?</summary><p>Só se você der acesso às notificações. O texto é analisado na memória do celular e descartado. O histórico guarda o tipo e o motivo do alerta, nunca a mensagem.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>Sim. Links, QR codes, mensagens e apps são analisados no aparelho. A internet serve para duas opções, desligadas no início: atualizar a lista de sites de golpe e conversar com a IA.</p></details>
+    <details><summary>Ele pega links dentro de outros aplicativos?</summary><p>Quando o link abre no navegador padrão, sim. Se o aplicativo usa um navegador interno, o link não passa pelo Sentinela.</p></details>
+    <details><summary>Quando sai o aplicativo pronto?</summary><p>Ainda não há data. Ele foi testado em um emulador e em um único celular, e precisa de mais aparelhos antes de ser distribuído.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="#topo"><img src="img/icone.svg" alt="" width="30" height="30">Sentinela</a><p>Criado por <a href="https://www.linkedin.com/in/flavysonfelipe/">Flavyson Felipe</a>. Código aberto no <a href="https://github.com/FlavysonFelipe314/sentinela">GitHub</a>. <a href="privacidade/">Privacidade</a>. Conheça também o <a href="https://flavysonfelipe314.github.io/foneboost/">FoneBoost</a>.</p><p class="fine">Usa modelos e listas de terceiros, com os <a href="https://github.com/FlavysonFelipe314/sentinela/blob/main/LICENCAS-DE-TERCEIROS.md">créditos no GitHub</a>. Marcas citadas nos exemplos pertencem aos seus donos e não têm relação com o projeto.</p></div></footer>
+<script src="pagina.js?v=1" defer></script>
+</body>
+</html>

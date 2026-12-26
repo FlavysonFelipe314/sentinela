@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade no Sentinela</title>
+<meta name="description" content="O que o Sentinela analisa no celular, o que ele guarda e o que sai dele se você ligar a internet.">
+<meta name="theme-color" content="#3ddc97">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo.css?v=1">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav"><a class="logo" href="../"><img src="../img/icone.svg" alt="" width="34" height="34">Sentinela</a><a class="btn small" style="margin-left:auto" href="../">Voltar</a></header>
+<main class="text" id="conteudo"><div>
+<h1>A análise fica no seu celular.</h1>
+<p class="lead">O Sentinela não tem conta, anúncio nem estatística de uso. Ele só usa a internet em duas funções, e as duas vêm desligadas.</p>
+<p class="fine">Atualizada em 26 de dezembro de 2026. Vale para a versão 0.8.1 do código publicado no GitHub.</p>
+
+<h2>O que ele analisa no aparelho</h2>
+<ul>
+<li><b>Links e QR codes</b> que você abre ou lê com ele.</li>
+<li><b>Mensagens das notificações</b>, só se você der esse acesso. O texto é lido na memória e descartado.</li>
+<li><b>Apps instalados:</b> nome, permissões, origem, código do arquivo e quanto cada um enviou de dados. O conteúdo enviado por eles não é visto.</li>
+</ul>
+
+<h2>O que fica guardado</h2>
+<p>As suas escolhas, o resultado das verificações e um histórico de até 500 alertas, com data, tipo e motivo. O motivo pode citar o endereço de um site. A mensagem não é guardada. Esses dados ficam fora do backup do Android e somem quando você desinstala o app.</p>
+
+<h2>Se você ligar a Proteção online</h2>
+<p>O celular baixa uma lista pública de sites de golpe, hospedada no GitLab. Nenhum link ou dado seu vai no pedido. Como em qualquer acesso à internet, o GitLab vê o seu endereço IP. Ao desligar, a lista é apagada.</p>
+
+<h2>Se você ligar a conversa com a IA</h2>
+<ul>
+<li><b>O que sai:</b> o que você escreve na conversa e, se ela precisar investigar, dados do aparelho, como apps instalados e suas permissões, alertas, bateria e memória.</li>
+<li><b>O que é escondido antes:</b> CPF, CNPJ, telefone, cartão, e-mail, chave e código Pix, senhas numéricas e o caminho dos links. Nomes e o resto do texto não são escondidos, e um formato incomum pode escapar.</li>
+<li><b>Por onde passa:</b> pelo servidor configurado por quem compilou o app e pelo Ollama, que roda a IA, principalmente nos Estados Unidos. Se esse servidor usar o Cloudflare, ele também está no caminho.</li>
+<li><b>O que fica:</b> o código do servidor não registra conversas. O Ollama declara que não guarda nem treina com elas. Isso é a política dele, que o Sentinela não controla.</li>
+<li><b>Identificação:</b> um número sorteado, usado só para o limite diário de mensagens. Ele é esquecido quando você desliga a conversa. Os limites também usam o endereço IP, guardado só na memória do servidor.</li>
+</ul>
+
+<h2>Esta página</h2>
+<p>O site não usa cookies nem ferramentas de estatística, e o teste de mensagens roda no seu navegador. Ele é hospedado no GitHub Pages, que registra os acessos conforme a política do GitHub.</p>
+
+<h2>Dúvidas</h2>
+<p>O código é aberto, então dá para conferir tudo. Pergunte no <a href="https://github.com/FlavysonFelipe314/sentinela/issues">GitHub do projeto</a>, sem incluir dados pessoais, porque as mensagens de lá são públicas. Falhas de segurança têm um <a href="https://github.com/FlavysonFelipe314/sentinela/security/advisories/new">canal particular</a>.</p>
+</div></main>
+<footer><div class="wrap"><a class="logo" href="../"><img src="../img/icone.svg" alt="" width="30" height="30">Sentinela</a><p>Criado por <a href="https://www.linkedin.com/in/flavysonfelipe/">Flavyson Felipe</a>.</p></div></footer>
+</body>
+</html>

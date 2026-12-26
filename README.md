@@ -2,6 +2,7 @@
 <h1 align="center">Sentinela</h1>
 <p align="center">Um guarda com IA para o celular: verifica links, QR codes, mensagens e apps antes que virem golpe.<br>
 Android, em português, com a análise feita dentro do aparelho.</p>
+<p align="center"><a href="https://flavysonfelipe314.github.io/sentinela/"><b>Conheça a página</b></a> · <a href="https://flavysonfelipe314.github.io/sentinela/#teste"><b>Faça o teste: você cairia?</b></a></p>
 
 ![Tela inicial, link de golpe barrado e conversa com a IA](docs/img/capa.webp)
 
@@ -56,6 +57,7 @@ flowchart LR
 | [`ml`](ml) | Treino, avaliação e exportação dos modelos |
 | [`bench`](bench) | Avaliação do LLM e de APKs no computador (não vai para o app) |
 | [`testes/simulados`](testes/simulados) | Apps inofensivos, um para cada tipo de ameaça |
+| [`docs`](docs) | A página do projeto e a medição dos modelos |
 
 ### Decisões de projeto
 
@@ -204,6 +206,6 @@ Abra uma [issue](https://github.com/FlavysonFelipe314/sentinela/issues) contando
 
 ## Créditos
 
-Código sob a [licença MIT](LICENSE). Modelos e listas de terceiros seguem as licenças deles, reunidas em [LICENCAS-DE-TERCEIROS.md](LICENCAS-DE-TERCEIROS.md): LAMDA, Echap, Phishing.Database, malware-filter, multilingual-e5, PhiUSIIL, SMS Spam Collection e Tranco.
+Código sob a [licença MIT](LICENSE). Modelos e listas de terceiros seguem as licenças deles, reunidas em [LICENCAS-DE-TERCEIROS.md](LICENCAS-DE-TERCEIROS.md): LAMDA, Echap, Phishing.Database, malware-filter, multilingual-e5, PhiUSIIL, SMS Spam Collection e Tranco. A página usa as fontes Bricolage Grotesque e Instrument Sans (SIL OFL).
 
 Feito por [Flavyson Felipe](https://www.linkedin.com/in/flavysonfelipe/), com apoio do Claude Code.
