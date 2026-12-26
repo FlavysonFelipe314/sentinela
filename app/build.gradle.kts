@@ -14,7 +14,7 @@ android {
         versionCode = 8
         versionName = "0.8.0"
         // Endereço do serviço em servidor/. Sem ele, o app funciona e a conversa com IA não aparece.
-        val server = if (providers.gradleProperty("emulador").isPresent) "http://10.0.2.2:8787" else providers.gradleProperty("servidor").getOrElse("").trimEnd('/')
+        val server = providers.gradleProperty("servidor").getOrElse(if (providers.gradleProperty("emulador").isPresent) "http://10.0.2.2:8787" else "").trimEnd('/')
         require(server.isEmpty() || server.startsWith("https://") || "10.0.2.2" in server) { "O servidor precisa usar https" }
         buildConfigField("String", "SERVIDOR", "\"$server\"")
         ndk {
