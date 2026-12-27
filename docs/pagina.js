@@ -19,7 +19,7 @@ h1.replaceChildren(...words.flatMap((w, i) => { const s = make("span", "", w); s
 /* ---------- escudo de partículas que intercepta ataques ---------- */
 const canvas = $("field"), g = canvas.getContext("2d"), hero = $("topo"), intro = $("intro");
 const OUTLINE = "M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5l-9,-4z", CHECK = "M10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z";
-const small = innerWidth < 900, points = [];
+let small = innerWidth <= 900; const points = [];
 (() => {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path"), body = new Path2D(OUTLINE), tick = new Path2D(CHECK);
   path.setAttribute("d", OUTLINE);
@@ -51,8 +51,9 @@ function sizeCanvas() {
 }
 const COLORS = ["#2b9c6e", "#eafff5", "#3ddc97"];
 function drawField(t, dt) {
-  const [w, h] = sizeCanvas(), p = progress(hero), burst = clamp((p - .12) / .7), ease = burst * burst * (3 - 2 * burst);
-  const cx = small ? w * .5 : w * .735, cy = small ? h * .235 : h * .5, S = (small ? Math.min(w * .36, h * .165) : Math.min(w * .235, h * .37)) * (1 + ease * 1.5);
+  small = innerWidth <= 900;
+  const [w, h] = sizeCanvas(), p = clamp(-hero.getBoundingClientRect().top / h), burst = clamp((p - .08) / .92), ease = burst * burst * (3 - 2 * burst);
+  const cx = small ? w * .5 : w * .735, top = intro.offsetTop - 76, cy = small ? 76 + top * .47 : h * .5, S = (small ? Math.min(w * .38, top * .49) : Math.min(w * .235, h * .37)) * (1 + ease * .5);
   tx += (mx - tx) * .06; ty += (my - ty) * .06;
   const ry = Math.sin(t * .45) * .38 + tx * .4 + ease * 1.7, rx = Math.sin(t * .33) * .1 + ty * .22, cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
   g.clearRect(0, 0, w, h);
@@ -88,23 +89,23 @@ function drawField(t, dt) {
     for (const v of waves) { const d = Math.hypot(x - v.x, y - v.y), ring = Math.abs(d - v.t * 1.7); if (ring < .17) push = Math.max(push, (1 - ring / .17) * (1 - v.t / 1.3)); }
     o.hot = Math.max(push, o.hot - dt * 1.6);
     if (push) z -= push * .3;
-    if (ease) { const e = ease * (1.2 + o.s * 3); x += o.vx * e; y += o.vy * e; z += o.vz * e; }
+    if (ease) { const e = ease * (.4 + o.s * 1.5); x += o.vx * e; y += o.vy * e; z += o.vz * e; }
     const X = x * cY + z * sY, Z1 = z * cY - x * sY, Y = y * cX - Z1 * sX, Z = Z1 * cX + y * sX, k = 3.2 / (3.2 - Z);
     if (k <= 0 || k > 9) continue;
     const size = D * k * (o.kind ? 1.1 : .85) * (1 + o.hot * .9);
-    g.globalAlpha = clamp((o.kind === 2 ? .95 : o.kind === 1 ? 1 : .34 + o.s * .4 + Math.sin(t * 2 + o.s * 40) * .1) * (.55 + Z * .8)) * (1 - ease * .93);
+    g.globalAlpha = clamp((o.kind === 2 ? .95 : o.kind === 1 ? 1 : .34 + o.s * .4 + Math.sin(t * 2 + o.s * 40) * .1) * (.55 + Z * .8)) * (1 - ease * .35);
     g.fillStyle = o.hot > .12 ? "#ff4d63" : COLORS[o.kind];
     g.fillRect(cx + X * S * k, cy + Y * S * k, size, size);
   }
   g.globalAlpha = 1;
-  const out = clamp((p - .1) / .38); intro.style.opacity = 1 - out; intro.style.transform = `translateY(${-out * 90}px)`; intro.style.visibility = out >= 1 ? "hidden" : ""; $("tally").style.opacity = 1 - out;
+  $("tally").style.opacity = 1 - clamp(p * 4);
 }
 
 /* ---------- análise do link guiada pela rolagem ---------- */
 const scan = $("analise"), url = $("url"), parts = all("[data-k]", url), rows = all("li", $("signals")), WEIGHTS = [.15, .2, .2, .75, .5];
 let shown = -1;
 function drawScan() {
-  const p = progress(scan), f = clamp((p - .06) / .74) * 5, step = Math.min(5, Math.floor(f + .35));
+  const p = progress(scan), f = clamp((p - .01) / .75) * 5, step = Math.min(5, Math.floor(f + .35));
   const now = noisyOr(WEIGHTS.slice(0, step)), before = noisyOr(WEIGHTS.slice(0, Math.max(0, step - 1))), s = mix(before, now, clamp((f + .35 - step) * 2.2 + (step === 5 ? 1 : 0)));
   url.style.setProperty("--p", clamp(f / 4.6) * 100 + "%"); url.style.setProperty("--o", p > .02 && p < .86 ? 1 : 0);
   $("arc").style.setProperty("--v", s * 100); $("score").textContent = num(s);
